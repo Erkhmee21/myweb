@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story · Netflix</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#E50914;--dark:#141414;--darker:#0a0a0a;--gray:#808080;--lg:#b3b3b3}
+body{background:#000;color:#fff;font-family:'Montserrat',sans-serif;overflow:hidden}
+.screen{position:fixed;inset:0;display:none;z-index:10}
+.screen.active{display:flex}
+.fade-out{animation:fadeOut 0.55s ease forwards}
+@keyframes fadeOut{to{opacity:0;pointer-events:none}}
+
+/* ════════════════════════════
+   NETFLIX N INTRO
+════════════════════════════ */
+#intro{background:#000;align-items:center;justify-content:center;flex-direction:column}
+.nf-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:200px;height:220px}
+
+/* The red N */
+.nf-n{
+  width:160px;height:180px;
+  opacity:0;
+  animation:nAppear 0.1s ease 0.25s forwards;
+  position:relative;z-index:2;
+  filter:drop-shadow(0 0 0px rgba(229,9,20,0));
+  animation:nAppear 0.1s ease 0.25s forwards, nGlow 0.7s ease 0.9s forwards;
+}
+@keyframes nAppear{to{opacity:1}}
+@keyframes nGlow{
+  0%{filter:drop-shadow(0 0 0px rgba(229,9,20,0))}
+  40%{filter:drop-shadow(0 0 40px rgba(229,9,20,0.9)) drop-shadow(0 0 80px rgba(229,9,20,0.4))}
+  100%{filter:drop-shadow(0 0 12px rgba(229,9,20,0.5))}
+}
+
+/* Bright sweep across the N */
+.nf-sweep{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(110deg,transparent 0%,transparent 30%,rgba(255,255,255,0.0) 38%,rgba(255,220,220,0.95) 47%,rgba(255,255,255,1) 50%,rgba(255,220,220,0.95) 53%,rgba(255,255,255,0.0) 62%,transparent 70%,transparent 100%);
+  animation:sweepAcross 0.5s cubic-bezier(0.25,0,0.15,1) 0.3s both;
+  z-index:4;mix-blend-mode:overlay;pointer-events:none;
+}
+@keyframes sweepAcross{
+  0%{opacity:0;transform:translateX(-130%)}
+  5%{opacity:1}
+  90%{opacity:1}
+  100%{opacity:0;transform:translateX(130%)}
+}
+
+/* Bottom shadow/glow */
+.nf-base-glow{
+  position:absolute;bottom:-18px;left:50%;
+  transform:translateX(-50%);
+  width:80%;height:16px;
+  background:radial-gradient(ellipse,rgba(229,9,20,0.65) 0%,transparent 70%);
+  filter:blur(5px);
+  animation:baseIn 0.6s ease 0.28s both;
+}
+@keyframes baseIn{from{opacity:0;transform:translateX(-50%) scaleX(0.1)}to{opacity:1;transform:translateX(-50%) scaleX(1)}}
+
+/* Ambient glow blob */
+.nf-glow{
+  position:absolute;inset:-30px;
+  background:radial-gradient(circle,rgba(229,9,20,0.25) 0%,transparent 65%);
+  animation:glowPulse 0.9s ease 0.85s both;
+  pointer-events:none;z-index:1;
+}
+@keyframes glowPulse{0%{opacity:0;transform:scale(0.5)}55%{opacity:1;transform:scale(1.15)}100%{opacity:0.7;transform:scale(1)}}
+
+/* Shockwave rings */
+.nf-ring{
+  position:absolute;
+  border-radius:50%;
+  border:1.5px solid rgba(229,9,20,0.7);
+  inset:30px;
+  animation:ringOut 0.75s ease-out both;
+  pointer-events:none;z-index:1;
+}
+.nf-ring:nth-child(1){animation-delay:0.86s}
+.nf-ring:nth-child(2){animation-delay:0.98s;border-color:rgba(229,9,20,0.35)}
+.nf-ring:nth-child(3){animation-delay:1.10s;border-color:rgba(229,9,20,0.15)}
+@keyframes ringOut{0%{opacity:1;transform:scale(0.75)}100%{opacity:0;transform:scale(3)}}
+
+.nf-label{
+  margin-top:36px;
+  font-size:10px;font-weight:300;letter-spacing:7px;
+  color:rgba(255,255,255,0);text-transform:uppercase;
+  animation:labelIn 0.5s ease 1.1s forwards;
+}
+@keyframes labelIn{to{color:rgba(255,255,255,0.45)}}
+
+/* ════════════════════════════
+   WHO'S WATCHING
+════════════════════════════ */
+#profiles{background:#141414;flex-direction:column;align-items:center;justify-content:center}
+.pt{font-size:clamp(26px,4vw,48px);font-weight:400;margin-bottom:48px}
+.pg{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;max-width:700px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:all 0.2s}
+.pc:hover .pa{border-color:#fff;transform:scale(1.07)}
+.pc:hover .pn{color:#fff}
+.pa{width:120px;height:120px;border-radius:6px;border:2px solid transparent;transition:all 0.25s;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.pa img{width:100%;height:100%;object-fit:cover}
+.pf{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;border-radius:4px}
+.pb{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 10px;border-radius:2px;white-space:nowrap;letter-spacing:1px}
+.pn{font-size:13px;color:var(--gray);font-weight:500;letter-spacing:0.5px;transition:color 0.2s;margin-top:6px}
+.av1{background:linear-gradient(135deg,#c33764,#1d2671)}
+.av2{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.av3{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.av4{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.av5{background:linear-gradient(135deg,#E50914,#7b0000)}
+
+/* ════════════════════════════
+   BROWSE
+════════════════════════════ */
+#browse{background:var(--dark);flex-direction:column;overflow-y:auto;overflow-x:hidden}
+#browse.active{display:flex}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;padding:0 4%;height:68px;display:flex;align-items:center;gap:28px;background:linear-gradient(180deg,rgba(0,0,0,0.92)0%,transparent 100%);transition:background 0.4s;flex-shrink:0}
+.nav.solid{background:rgba(20,20,20,0.98)}
+.nlogo{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--red);letter-spacing:-2px;line-height:1;flex-shrink:0;text-shadow:0 0 20px rgba(229,9,20,0.4)}
+.nl{display:flex;gap:20px;list-style:none}
+.nl a{color:var(--lg);font-size:13px;text-decoration:none;font-weight:500;transition:color 0.2s}
+.nl a:hover,.nl a.on{color:#fff}
+.nr{margin-left:auto;display:flex;align-items:center;gap:18px}
+.nic{cursor:pointer;color:var(--lg);font-size:17px;transition:color 0.2s}
+.nic:hover{color:#fff}
+.npf{display:flex;align-items:center;gap:8px;cursor:pointer}
+.npfdot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.npfav{width:30px;height:30px;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:16px}
+
+/* HERO */
+.hero{position:relative;height:88vh;min-height:520px;display:flex;align-items:flex-end;padding:0 4% 7%;overflow:hidden;flex-shrink:0}
+.hbg{position:absolute;inset:0;overflow:hidden}
+.hbg-img{width:100%;height:100%;object-fit:cover;opacity:0.55}
+.hbg-ph{width:100%;height:100%;background:linear-gradient(135deg,#0d0d2b 0%,#1a0030 35%,#3d0015 70%,#1a0000 100%);display:flex;align-items:center;justify-content:center;font-size:90px;opacity:0.35}
+.hgrad{position:absolute;inset:0;background:linear-gradient(0deg,#141414 0%,rgba(20,20,20,0.4)55%,transparent 100%)}
+.hgradl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,0.85)0%,transparent 65%)}
+.hc{position:relative;z-index:1;max-width:560px}
+.hbadge{font-size:10px;letter-spacing:4px;color:var(--red);text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.htitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7.5vw,96px);line-height:0.88;letter-spacing:-1px;margin-bottom:18px;text-shadow:1px 1px 30px rgba(0,0,0,0.9)}
+.hmeta{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:13px;color:var(--lg)}
+.hmatch{color:#46d369;font-weight:700}
+.hdesc{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.82);margin-bottom:28px;font-weight:300;max-width:460px}
+.hbtns{display:flex;gap:12px}
+.bplay{background:#fff;color:#000;border:none;padding:13px 30px;border-radius:4px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px;transition:background 0.2s}
+.bplay:hover{background:rgba(255,255,255,0.82)}
+.binfo{background:rgba(109,109,110,0.68);color:#fff;border:none;padding:13px 30px;border-radius:4px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px;transition:background 0.2s;backdrop-filter:blur(4px)}
+.binfo:hover{background:rgba(109,109,110,0.4)}
+.tri{display:inline-block;width:0;height:0;border-style:solid;border-width:7px 0 7px 14px;border-color:transparent transparent transparent #000}
+
+/* ROWS */
+.sec{padding:0 0 44px;flex-shrink:0}
+.rh{font-size:clamp(14px,1.4vw,20px);font-weight:700;color:#e5e5e5;margin-bottom:14px;padding:0 4%;letter-spacing:0.3px;display:flex;align-items:center;gap:10px}
+.sa{font-size:12px;color:#54b9c5;font-weight:500;cursor:pointer;opacity:0;transition:opacity 0.2s}
+.rh:hover .sa{opacity:1}
+.crow{display:flex;gap:5px;padding:0 4%;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.crow::-webkit-scrollbar{display:none}
+
+/* CARD */
+.card{flex-shrink:0;width:clamp(140px,16vw,225px);border-radius:3px;overflow:hidden;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;position:relative;aspect-ratio:16/9}
+.card:hover{transform:scale(1.09);z-index:20;box-shadow:0 10px 50px rgba(0,0,0,0.85)}
+.card:hover .cov{opacity:1}
+.card:hover .cpl{opacity:1}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.cph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:26px}
+.cph span{font-size:9px;letter-spacing:1px;font-weight:600;color:rgba(255,255,255,0.35);text-align:center;padding:0 8px;line-height:1.4}
+.cov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.92)0%,transparent 55%);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;justify-content:flex-end;padding:9px}
+.ct{font-size:10.5px;font-weight:700;color:#fff;letter-spacing:0.3px;margin-bottom:3px}
+.cs{font-size:9.5px;color:var(--lg)}
+.cpl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;background:rgba(255,255,255,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding-left:3px}
+
+/* NOTICE */
+.notice{margin:0 4% 36px;background:rgba(229,9,20,0.07);border:1px solid rgba(229,9,20,0.22);border-radius:6px;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.notice h3{font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px;letter-spacing:0.5px}
+.notice p{font-size:11.5px;color:var(--lg);line-height:1.65}
+.notice code{background:rgba(255,255,255,0.1);padding:1px 6px;border-radius:3px;font-size:10.5px;color:#fff}
+
+/* FOOTER */
+.footer{padding:48px 4% 32px;flex-shrink:0}
+.flogo{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--red);margin-bottom:18px;opacity:0.55}
+.flinks{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px;list-style:none}
+.flinks a{font-size:12px;color:var(--gray);text-decoration:none;transition:color 0.2s}
+.flinks a:hover{color:var(--lg)}
+.fcopy{font-size:11.5px;color:var(--gray)}
+
+/* GRADIENTS */
+.gpur{background:linear-gradient(135deg,#667eea,#764ba2)}
+.gpnk{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.gblu{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.ggrn{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.gorg{background:linear-gradient(135deg,#fa709a,#fee140)}
+.gdkr{background:linear-gradient(135deg,#c33764,#1d2671)}
+.gtel{background:linear-gradient(135deg,#11998e,#38ef7d)}
+.gamb{background:linear-gradient(135deg,#f7971e,#ffd200)}
+.gngt{background:linear-gradient(135deg,#2c3e50,#fd746c)}
+.gsea{background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.gred{background:linear-gradient(135deg,#E50914,#7b0000)}
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN 1 · NETFLIX N INTRO ══ -->
+<div id="intro" class="screen active">
+  <div class="nf-wrap">
+    <div class="nf-glow"></div>
+    <div class="nf-ring"></div>
+    <div class="nf-ring"></div>
+    <div class="nf-ring"></div>
+    <svg class="nf-n" viewBox="0 0 111 190" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 L0 190 L31.7 190 L31.7 118.3 L79.3 190 L111 190 L111 0 L79.3 0 L79.3 71.7 L31.7 0 Z" fill="#E50914"/>
+    </svg>
+    <div class="nf-sweep"></div>
+    <div class="nf-base-glow"></div>
+  </div>
+  <div class="nf-label">A Netflix Original</div>
+</div>
+
+<!-- ══ SCREEN 2 · WHO'S WATCHING ══ -->
+<div id="profiles" class="screen">
+  <p class="pt">Who's Watching?</p>
+  <div class="pg">
+
+    <div class="pc" onclick="selectProfile(0)">
+      <div class="pa">
+        <!-- <img src="photo1.jpg"> -->
+        <div class="pf av1">1M</div>
+        <div class="pb">1 Month</div>
+      </div>
+      <span class="pn">1 Month Memories</span>
+    </div>
+
+    <div class="pc" onclick="selectProfile(1)">
+      <div class="pa">
+        <div class="pf av2">3M</div>
+        <div class="pb">3 Months</div>
+      </div>
+      <span class="pn">3 Month Memories</span>
+    </div>
+
+    <div class="pc" onclick="selectProfile(2)">
+      <div class="pa">
+        <div class="pf av3">5M</div>
+        <div class="pb">5 Months</div>
+      </div>
+      <span class="pn">5 Month Memories</span>
+    </div>
+
+    <div class="pc" onclick="selectProfile(3)">
+      <div class="pa">
+        <div class="pf av4">6M</div>
+        <div class="pb">6 Months</div>
+      </div>
+      <span class="pn">6 Month Memories</span>
+    </div>
+
+    <div class="pc" onclick="selectProfile(4)">
+      <div class="pa">
+        <div class="pf av5">❤️</div>
+        <div class="pb">Together</div>
+      </div>
+      <span class="pn">Together</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ SCREEN 3 · BROWSE ══ -->
+<div id="browse" class="screen" style="display:none;flex-direction:column;overflow-y:auto">
+
+  <nav class="nav" id="nav">
+    <div class="nlogo">OURSTORY</div>
+    <ul class="nl">
+      <li><a href="#" class="on">Home</a></li>
+      <li><a href="#">Memories</a></li>
+      <li><a href="#">Photos</a></li>
+      <li><a href="#">Videos</a></li>
+      <li><a href="#">My List</a></li>
+    </ul>
+    <div class="nr">
+      <span class="nic">🔍</span>
+      <span class="nic">🔔</span>
+      <div class="npf" onclick="backToProfiles()">
+        <div class="npfdot"></div>
+        <div class="npfav av1" style="font-family:'Bebas Neue',sans-serif;color:#fff">★</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hbg">
+      <!-- Replace with your image: <img class="hbg-img" src="cover.jpg"> -->
+      <div class="hbg-ph">🎬</div>
+    </div>
+    <div class="hgrad"></div>
+    <div class="hgradl"></div>
+    <div class="hc">
+      <div class="hbadge">🎬 Netflix Original · Our Story</div>
+      <div class="htitle" id="heroTitle">A Love Story</div>
+      <div class="hmeta">
+        <span class="hmatch">98% Match</span>
+        <span>2022 – 2025</span>
+        <span style="border:1px solid var(--gray);padding:1px 7px;font-size:10px;border-radius:2px">HD</span>
+        <span>1000+ Days</span>
+      </div>
+      <div class="hdesc">Two souls crossed paths one autumn and never looked back. A thousand mornings, a thousand smiles, a thousand quiet moments — all woven into the greatest story never filmed.</div>
+      <div class="hbtns">
+        <button class="bplay"><span class="tri"></span>Play</button>
+        <button class="binfo">ℹ️ &nbsp;More Info</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <span style="font-size:22px;flex-shrink:0">📂</span>
+    <div>
+      <h3>Add Your Photos & Videos</h3>
+      <p>Put your files next to this HTML file, then set <code>src:'filename.jpg'</code> in the <code>mediaData</code> array. For the hero image replace <code>.hbg-ph</code> with <code>&lt;img class="hbg-img" src="cover.jpg"&gt;</code>.</p>
+    </div>
+  </div>
+
+  <div class="sec"><div class="rh">▶ Continue Watching <span class="sa">See all ›</span></div><div class="crow" id="r0"></div></div>
+  <div class="sec"><div class="rh">⭐ Our Highlights <span class="sa">See all ›</span></div><div class="crow" id="r1"></div></div>
+  <div class="sec"><div class="rh">📅 By Month <span class="sa">See all ›</span></div><div class="crow" id="r2"></div></div>
+  <div class="sec"><div class="rh">💕 Special Moments <span class="sa">See all ›</span></div><div class="crow" id="r3"></div></div>
+  <div class="sec"><div class="rh">🆕 Recently Added <span class="sa">See all ›</span></div><div class="crow" id="r4"></div></div>
+
+  <div class="footer">
+    <div class="flogo">OURSTORY</div>
+    <ul class="flinks">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Memories</a></li>
+      <li><a href="#">For You</a></li>
+      <li><a href="#">1000 Days</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="fcopy">© 2025 OurStory. A love story worth watching.</div>
+  </div>
+
+</div>
+
+<script>
+const data = [
+  // r0 - Continue Watching
+  [{title:'Month One',sub:'How it all began',e:'🌸',g:'gpur',src:''},{title:'Our First Meal',sub:'The little café',e:'☕',g:'gamb',src:''},{title:'First Trip',sub:'Going somewhere new',e:'🌄',g:'gblu',src:''},{title:'A Rainy Day',sub:'Stayed in together',e:'🌧️',g:'gngt',src:''},{title:'Party Night',sub:'Together till morning',e:'🎉',g:'gpnk',src:''},{title:'Morning Views',sub:'Golden hour',e:'🌅',g:'gorg',src:''}],
+  // r1 - Highlights
+  [{title:'Best Shot Ever',sub:'A perfect moment',e:'📸',g:'gdkr',src:''},{title:'That Smile',sub:'Pure happiness',e:'😊',g:'gtel',src:''},{title:'Things We Built',sub:'Side by side',e:'✨',g:'gpur',src:''},{title:'Magic Hours',sub:'Unforgettable',e:'💫',g:'gblu',src:''},{title:'Letters',sub:'From the heart',e:'💌',g:'gpnk',src:''},{title:'Day 500',sub:'Halfway there',e:'⭐',g:'gamb',src:''},{title:'Celebration',sub:'Together always',e:'🥂',g:'ggrn',src:''}],
+  // r2 - By Month
+  [{title:'January',sub:'Jan 2022',e:'❄️',g:'gblu',src:''},{title:'February',sub:'Feb 2022',e:'💘',g:'gpnk',src:''},{title:'March',sub:'Mar 2022',e:'🌱',g:'ggrn',src:''},{title:'April',sub:'Apr 2022',e:'🌸',g:'gpur',src:''},{title:'May',sub:'May 2022',e:'☀️',g:'gamb',src:''},{title:'June',sub:'Jun 2022',e:'🌊',g:'gblu',src:''},{title:'July',sub:'Jul 2022',e:'🌻',g:'gorg',src:''},{title:'August',sub:'Aug 2022',e:'🏖️',g:'gtel',src:''},{title:'September',sub:'Sep 2022',e:'🍂',g:'gamb',src:''},{title:'October',sub:'Oct 2022',e:'🎃',g:'gdkr',src:''},{title:'November',sub:'Nov 2022',e:'🍁',g:'gngt',src:''},{title:'December',sub:'Dec 2022',e:'🎄',g:'gpur',src:''}],
+  // r3 - Special Moments
+  [{title:'First Date',sub:'Unforgettable evening',e:'🌹',g:'gdkr',src:''},{title:'Birthday',sub:'A very special day',e:'🎂',g:'gpnk',src:''},{title:'Day 100',sub:'Our first milestone',e:'💯',g:'gpur',src:''},{title:'The Surprise',sub:'You had no idea',e:'🎁',g:'gamb',src:''},{title:'Day 500',sub:'Half a thousand',e:'⭐',g:'gblu',src:''},{title:'Day 1000',sub:'A thousand days of us',e:'🏆',g:'gred',src:''}],
+  // r4 - Recently Added
+  [{title:'New Memory',sub:'Just added',e:'🆕',g:'gtel',src:''},{title:'Tomorrow',sub:'Days to come',e:'🌟',g:'gpur',src:''},{title:'Dreams Together',sub:'What we imagine',e:'🚀',g:'gblu',src:''},{title:'Our Home',sub:'A shared goal',e:'🏠',g:'ggrn',src:''},{title:'Next Adventure',sub:'Wherever we go',e:'✈️',g:'gsea',src:''}]
+];
+
+const profileTitles = ['1 Month Memories','3 Month Memories','5 Month Memories','6 Month Memories','Together'];
+
+function mkCard(item){
+  const c = document.createElement('div');
+  c.className = 'card';
+  function makePh(){
+    const d = document.createElement('div');
+    d.className = 'cph ' + item.g;
+    d.innerHTML = item.e + `<span>${item.title}</span>`;
+    return d;
+  }
+  if(item.src){
+    const img = document.createElement('img');
+    img.src = item.src; img.alt = item.title;
+    img.onerror = ()=>{ img.remove(); c.insertBefore(makePh(), c.firstChild); };
+    c.appendChild(img);
+  } else {
+    c.appendChild(makePh());
+  }
+  const ov = document.createElement('div');
+  ov.className = 'cov';
+  ov.innerHTML = `<div class="ct">${item.title}</div><div class="cs">${item.sub||''}</div>`;
+  const pl = document.createElement('div');
+  pl.className = 'cpl';
+  pl.innerHTML = '<span style="display:inline-block;width:0;height:0;border-style:solid;border-width:6px 0 6px 12px;border-color:transparent transparent transparent #000"></span>';
+  c.appendChild(ov); c.appendChild(pl);
+  return c;
+}
+
+let built = false;
+function buildRows(){
+  if(built) return; built = true;
+  data.forEach((arr, i) => {
+    const el = document.getElementById('r'+i);
+    arr.forEach(item => el.appendChild(mkCard(item)));
+  });
+}
+
+function goScreen(hideId, showId, cb){
+  const h = document.getElementById(hideId);
+  const s = document.getElementById(showId);
+  h.classList.add('fade-out');
+  setTimeout(()=>{
+    h.style.display='none';
+    h.classList.remove('active','fade-out');
+    s.style.display='flex';
+    s.classList.add('active');
+    if(cb) cb();
+  }, 550);
+}
+
+// Auto: intro → profiles after animation completes
+setTimeout(()=> goScreen('intro','profiles'), 2200);
+
+function selectProfile(idx){
+  goScreen('profiles','browse',()=>{
+    document.getElementById('heroTitle').textContent = profileTitles[idx];
+    buildRows();
+  });
+}
+
+function backToProfiles(){
+  document.getElementById('browse').scrollTop = 0;
+  goScreen('browse','profiles');
+}
+
+document.getElementById('browse').addEventListener('scroll', function(){
+  document.getElementById('nav').classList.toggle('solid', this.scrollTop > 60);
+});
+</script>
+</body>
+</html>
